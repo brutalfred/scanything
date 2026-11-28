@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Rewarded-ad credits are granted only by the AdMob SSV callback (/api/public/admob/ssv, signature-verified); the client never grants them. Why: client claims can be forged.

@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Loader2, Play, X } from "lucide-react";
 import { toast } from "sonner";
-import { claimAdReward } from "@/lib/ad-reward.functions";
+import { claimAdReward, getAdRewardStatus } from "@/lib/ad-reward.functions";
+import { supabase } from "@/integrations/supabase/client";
 import { adsAvailable, showRewardedAd } from "@/lib/admob";
 
 export function AdRewardModal({
@@ -18,17 +19,30 @@ export function AdRewardModal({
     if (busy || done) return;
     setBusy(true);
     try {
-      const earned = await showRewardedAd();
+      const { data: auth } = await supabase.auth.getUser();
+      if (!auth.user) throw new Error("Sign in to earn credits from ads.");
+      const start = await getAdRewardStatus();
+      if (start.claimsToday >= start.dailyLimit) {
+        toast.error(`Daily limit reached — ${start.dailyLimit} ads per day.`);
+        return;
+      }
+      const earned = await showRewardedAd(auth.user.id);
       if (!earned) {
         toast.error("Ad closed early — no credits added.");
         return;
       }
-      const result = await claimAdReward();
-      if (result.status === "limit_reached") {
-        toast.error(`Daily limit reached — ${result.dailyLimit} ads per day.`);
-      } else {
+      // Google confirms the view to our server; wait for that confirmation.
+      let verified = false;
+      for (let i = 0; i < 10 && !verified; i++) {
+        await new Promise((r) => setTimeout(r, 1500));
+        const res = await claimAdReward({ data: { before: start.claimsToday } });
+        verified = res.verified;
+      }
+      if (verified) {
         toast.success("+5 credits added — thanks for watching!");
         setDone(true);
+      } else {
+        toast.message("Confirming your ad — credits will appear shortly.");
       }
       onRewarded();
       onClose();

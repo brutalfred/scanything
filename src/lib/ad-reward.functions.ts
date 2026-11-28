@@ -29,20 +29,30 @@ export const getAdRewardStatus = createServerFn({ method: "POST" })
     };
   });
 
-/** Grants 5 credits after a commercial has been watched, capped at 5 ads per day. */
+/**
+ * Ad credits are granted only by Google's verified server callback
+ * (/api/public/admob/ssv). This just reports the current state so the app can
+ * show the new balance once the callback has landed.
+ */
 export const claimAdReward = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .handler(async ({ context }): Promise<AdRewardResult> => {
+  .inputValidator((d: { before: number }) => ({ before: Math.max(0, Math.floor(Number(d?.before) || 0)) }))
+  .handler(async ({ data, context }): Promise<AdRewardResult & { verified: boolean }> => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data, error } = await supabaseAdmin.rpc("claim_ad_reward_for", {
-      _user_id: context.userId,
-    });
+    const [{ data: st, error }, { data: cs }] = await Promise.all([
+      supabaseAdmin.rpc("get_ad_reward_status_for", { _user_id: context.userId }),
+      supabaseAdmin.from("credit_accounts").select("balance").eq("user_id", context.userId).maybeSingle(),
+    ]);
     if (error) throw new Error(error.message);
-    const row = Array.isArray(data) ? data[0] : data;
+    const row = Array.isArray(st) ? st[0] : st;
+    const claimsToday = Number(row?.claims_today ?? 0);
+    const dailyLimit = Number(row?.daily_limit ?? 5);
+    const verified = claimsToday > data.before;
     return {
-      status: (row?.status as AdRewardResult["status"]) ?? "limit_reached",
-      balance: Number(row?.balance ?? 0),
-      claimsToday: Number(row?.claims_today ?? 0),
-      dailyLimit: Number(row?.daily_limit ?? 5),
+      status: verified ? "granted" : "limit_reached",
+      verified,
+      balance: Number(cs?.balance ?? 0),
+      claimsToday,
+      dailyLimit,
     };
   });

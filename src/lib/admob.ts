@@ -37,10 +37,14 @@ async function admob() {
  * Loads and shows a rewarded ad.
  * Resolves true only when the user actually earned the reward.
  */
-export async function showRewardedAd(): Promise<boolean> {
+export async function showRewardedAd(userId: string): Promise<boolean> {
   if (!adsAvailable()) throw new Error("Ads are only available in the Scanything Android app");
   const mod = await admob();
-  await mod.AdMob.prepareRewardVideoAd({ adId: ADMOB_REWARDED_AD_UNIT_ID });
+  await mod.AdMob.prepareRewardVideoAd({
+    adId: ADMOB_REWARDED_AD_UNIT_ID,
+    // Google sends this to our verified server callback, which grants credits.
+    ssv: { userId },
+  });
   const reward = await mod.AdMob.showRewardVideoAd();
   return Boolean(reward);
 }

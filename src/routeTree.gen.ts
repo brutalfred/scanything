@@ -24,6 +24,7 @@ import { Route as AuthPiCallbackRouteImport } from './routes/auth.pi-callback'
 import { Route as AccountDeleteRouteImport } from './routes/account.delete'
 import { Route as AccountDataRouteImport } from './routes/account.data'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
+import { Route as ApiPublicAdmobSsvRouteImport } from './routes/api/public/admob/ssv'
 
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
@@ -101,6 +102,11 @@ const ApiPublicPaymentsWebhookRoute =
     path: '/api/public/payments/webhook',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicAdmobSsvRoute = ApiPublicAdmobSsvRouteImport.update({
+  id: '/api/public/admob/ssv',
+  path: '/api/public/admob/ssv',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -117,6 +123,7 @@ export interface FileRoutesByFullPath {
   '/account/delete': typeof AccountDeleteRoute
   '/auth/pi-callback': typeof AuthPiCallbackRoute
   '/blog/resale-guide': typeof BlogResaleGuideRoute
+  '/api/public/admob/ssv': typeof ApiPublicAdmobSsvRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRoutesByTo {
@@ -134,6 +141,7 @@ export interface FileRoutesByTo {
   '/account/delete': typeof AccountDeleteRoute
   '/auth/pi-callback': typeof AuthPiCallbackRoute
   '/blog/resale-guide': typeof BlogResaleGuideRoute
+  '/api/public/admob/ssv': typeof ApiPublicAdmobSsvRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRoutesById {
@@ -152,6 +160,7 @@ export interface FileRoutesById {
   '/account/delete': typeof AccountDeleteRoute
   '/auth/pi-callback': typeof AuthPiCallbackRoute
   '/blog/resale-guide': typeof BlogResaleGuideRoute
+  '/api/public/admob/ssv': typeof ApiPublicAdmobSsvRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRouteTypes {
@@ -171,6 +180,7 @@ export interface FileRouteTypes {
     | '/account/delete'
     | '/auth/pi-callback'
     | '/blog/resale-guide'
+    | '/api/public/admob/ssv'
     | '/api/public/payments/webhook'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -188,6 +198,7 @@ export interface FileRouteTypes {
     | '/account/delete'
     | '/auth/pi-callback'
     | '/blog/resale-guide'
+    | '/api/public/admob/ssv'
     | '/api/public/payments/webhook'
   id:
     | '__root__'
@@ -205,6 +216,7 @@ export interface FileRouteTypes {
     | '/account/delete'
     | '/auth/pi-callback'
     | '/blog/resale-guide'
+    | '/api/public/admob/ssv'
     | '/api/public/payments/webhook'
   fileRoutesById: FileRoutesById
 }
@@ -222,6 +234,7 @@ export interface RootRouteChildren {
   AccountDataRoute: typeof AccountDataRoute
   AccountDeleteRoute: typeof AccountDeleteRoute
   BlogResaleGuideRoute: typeof BlogResaleGuideRoute
+  ApiPublicAdmobSsvRoute: typeof ApiPublicAdmobSsvRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
 }
 
@@ -332,6 +345,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicPaymentsWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/admob/ssv': {
+      id: '/api/public/admob/ssv'
+      path: '/api/public/admob/ssv'
+      fullPath: '/api/public/admob/ssv'
+      preLoaderRoute: typeof ApiPublicAdmobSsvRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -359,6 +379,7 @@ const rootRouteChildren: RootRouteChildren = {
   AccountDataRoute: AccountDataRoute,
   AccountDeleteRoute: AccountDeleteRoute,
   BlogResaleGuideRoute: BlogResaleGuideRoute,
+  ApiPublicAdmobSsvRoute: ApiPublicAdmobSsvRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
 }
 export const routeTree = rootRouteImport

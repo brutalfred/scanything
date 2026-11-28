@@ -40,18 +40,21 @@ export type Database = {
           created_at: string
           credits: number
           id: string
+          transaction_id: string | null
           user_id: string
         }
         Insert: {
           created_at?: string
           credits?: number
           id?: string
+          transaction_id?: string | null
           user_id: string
         }
         Update: {
           created_at?: string
           credits?: number
           id?: string
+          transaction_id?: string | null
           user_id?: string
         }
         Relationships: []
@@ -666,6 +669,10 @@ export type Database = {
           balance: number
           status: string
         }[]
+      }
+      claim_verified_ad_reward: {
+        Args: { _transaction_id: string; _user_id: string }
+        Returns: string
       }
       ensure_credit_account: {
         Args: { _user_id: string }
