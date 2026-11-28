@@ -180,6 +180,8 @@ export const piApprovePayment = createServerFn({ method: "POST" })
       .eq("user_id", context.userId)
       .maybeSingle();
     const sameUser = !!identity?.pi_uid && identity.pi_uid === payment?.user_uid;
+    // Only the Pioneer who made the payment may have it approved.
+    if (!sameUser) throw new Error("This Pi payment does not belong to your account");
 
     let creditable = false;
     if (pack && sameUser) {
@@ -259,13 +261,23 @@ export const piCompletePayment = createServerFn({ method: "POST" })
       .maybeSingle();
     // A payment with no creditable record (portal test payment, mismatched
     // account) still has to be completed on Pi's side, it just grants nothing.
-    const creditable = !!row && row.user_id === context.userId;
-
-    let txid = data.txid;
-    if (!txid) {
-      const payment = await fetchPiPayment(data.paymentId);
-      txid = payment?.transaction?.txid ?? undefined;
+    if (row && row.user_id !== context.userId) {
+      throw new Error("This Pi payment does not belong to your account");
     }
+    const creditable = !!row;
+
+    // Always bind the payment to the caller's linked Pi identity before
+    // completing it, and use the txid Pi itself reports.
+    const payment = await fetchPiPayment(data.paymentId);
+    const { data: identity } = await supabaseAdmin
+      .from("pi_identities")
+      .select("pi_uid")
+      .eq("user_id", context.userId)
+      .maybeSingle();
+    if (!identity?.pi_uid || identity.pi_uid !== payment?.user_uid) {
+      throw new Error("This Pi payment does not belong to your account");
+    }
+    const txid: string | undefined = payment?.transaction?.txid ?? data.txid;
     if (!txid) throw new Error("This Pi payment has no transaction yet");
 
     const res = await piFetch(`/payments/${data.paymentId}/complete`, {

@@ -19,12 +19,13 @@ export function usePaddleCheckout() {
     setLoading(true);
     try {
       await initializePaddle();
-      const paddlePriceId = await getPaddlePriceId(options.priceId);
+      const resolved = await getPaddlePriceId(options.priceId);
+      const paddlePriceId = resolved.id;
 
       window.Paddle.Checkout.open({
         items: [{ priceId: paddlePriceId, quantity: 1 }],
         customer: options.customerEmail ? { email: options.customerEmail } : undefined,
-        customData: options.customData,
+        customData: { ...options.customData, userId: resolved.userId, ownerSig: resolved.ownerSig },
         settings: {
           displayMode: "overlay",
           successUrl: options.successUrl || `${window.location.origin}/?checkout=success`,

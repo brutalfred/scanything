@@ -862,10 +862,19 @@ export const askAboutItem = createServerFn({ method: "POST" })
     const { withCredits } = await import("./credits.server");
     const language = data.language && data.language !== "English" ? data.language : "English";
 
-    const history = data.messages.slice(0, -1).map((m) => ({
-      role: m.role,
-      content: m.content,
-    }));
+    // Earlier turns come from the browser, so pass them as quoted user-side
+    // context rather than trusted assistant turns.
+    const prior = data.messages.slice(0, -1);
+    const history = prior.length
+      ? [
+          {
+            role: "user" as const,
+            content: `Earlier conversation (as reported by the user's device, may be inaccurate):\n${prior
+              .map((m) => `${m.role === "assistant" ? "Assistant" : "User"}: ${m.content}`)
+              .join("\n")}`,
+          },
+        ]
+      : [];
     const last = data.messages[data.messages.length - 1]!;
 
     const userContent: Array<Record<string, unknown>> = [

@@ -3,6 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 import { verifyWebhook, EventName, type PaddleEnv } from "@/lib/paddle.server";
 import { CREDITS_BY_PRICE_ID } from "@/lib/credit-packs";
+import { verifyCheckoutOwner } from "@/lib/checkout-sig.server";
 import { inferPlanFromPriceId, inferPlanFromProductId } from "@/lib/plan-mapping";
 
 
@@ -22,6 +23,10 @@ async function handleTransactionCompleted(data: any, env: PaddleEnv) {
   const userId = data?.customData?.userId as string | undefined;
   if (!userId) {
     console.error("payments webhook: no userId in customData");
+    return;
+  }
+  if (!(await verifyCheckoutOwner(userId, data?.customData?.ownerSig))) {
+    console.error("payments webhook: checkout owner signature invalid");
     return;
   }
 
@@ -76,6 +81,10 @@ async function handleSubscriptionCreated(data: any, env: PaddleEnv) {
   const userId = data?.customData?.userId as string | undefined;
   if (!userId) {
     console.error("payments webhook: no userId in customData");
+    return;
+  }
+  if (!(await verifyCheckoutOwner(userId, data?.customData?.ownerSig))) {
+    console.error("payments webhook: checkout owner signature invalid");
     return;
   }
 
