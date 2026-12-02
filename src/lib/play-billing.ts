@@ -15,6 +15,16 @@ import { PLAY_SUBSCRIPTIONS } from "@/lib/play-subscriptions";
 import { redeemPlayPurchase, redeemPlaySubscription } from "@/lib/play-billing.functions";
 
 
+/** Same one-way tag the server checks; binds the purchase to this account. */
+async function accountTag(): Promise<string> {
+  const { supabase } = await import("@/integrations/supabase/client");
+  const { data } = await supabase.auth.getUser();
+  if (!data.user) throw new Error("Sign in before subscribing");
+  const bytes = new TextEncoder().encode(`scanything:${data.user.id}`);
+  const hash = await crypto.subtle.digest("SHA-256", bytes);
+  return Array.from(new Uint8Array(hash), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
 export function playBillingAvailable(): boolean {
   return isNativeAndroid();
 }
@@ -119,6 +129,7 @@ export async function buyPlaySubscription(
       productType: PURCHASE_TYPE.SUBS,
       isConsumable: false,
       quantity: 1,
+      appAccountToken: await accountTag(),
     });
   } catch (error) {
     const detail = error instanceof Error ? error.message : String(error);

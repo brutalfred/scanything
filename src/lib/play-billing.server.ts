@@ -211,6 +211,7 @@ export type PlaySubscriptionState = {
   startTime: string | null;
   acknowledged: boolean;
   autoRenewing: boolean;
+  obfuscatedAccountId: string | null;
 };
 
 /** Verifies a Google Play subscription token with the Play Developer API. */
@@ -236,6 +237,7 @@ export async function verifyPlaySubscriptionPurchase(
     paymentState?: number;
     acknowledgementState?: number;
     autoRenewing?: boolean;
+    obfuscatedExternalAccountId?: string;
   };
 
   const now = Date.now();
@@ -249,6 +251,7 @@ export async function verifyPlaySubscriptionPurchase(
     startTime: data.startTimeMillis ? new Date(Number(data.startTimeMillis)).toISOString() : null,
     acknowledged: data.acknowledgementState === 1,
     autoRenewing: data.autoRenewing ?? false,
+    obfuscatedAccountId: data.obfuscatedExternalAccountId ?? null,
   };
 }
 
@@ -270,3 +273,9 @@ export async function acknowledgePlaySubscription(productId: string, purchaseTok
   }
 }
 
+
+/** One-way account tag attached to Play purchases so tokens are bound to their buyer. */
+export async function playAccountTag(userId: string): Promise<string> {
+  const { createHash } = await import("node:crypto");
+  return createHash("sha256").update(`scanything:${userId}`).digest("hex");
+}

@@ -75,12 +75,16 @@ export const redeemPlaySubscription = createServerFn({ method: "POST" })
     const plan = PLAY_SUBSCRIPTION_PRODUCT_IDS[data.productId];
     if (!plan) throw new Error("Unknown subscription");
 
-    const { verifyPlaySubscriptionPurchase, acknowledgePlaySubscription } = await import(
+    const { verifyPlaySubscriptionPurchase, acknowledgePlaySubscription, playAccountTag } = await import(
       "@/lib/play-billing.server"
     );
 
     const verified = await verifyPlaySubscriptionPurchase(data.productId, data.purchaseToken);
     if (!verified.valid) throw new Error("Subscription is not active");
+    // The token must have been bought by this account (tag set at checkout).
+    if (verified.obfuscatedAccountId !== (await playAccountTag(context.userId))) {
+      throw new Error("This subscription belongs to a different account");
+    }
 
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 

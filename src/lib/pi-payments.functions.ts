@@ -288,6 +288,19 @@ export const piCompletePayment = createServerFn({ method: "POST" })
       console.error("[pi] complete failed", data.paymentId, res.status, await res.text());
       throw new Error("Pi could not complete this payment");
     }
+    // A 400 can mean "already completed" — only credit once Pi itself confirms
+    // the transaction was verified and completed with the same txid.
+    const settled = await fetchPiPayment(data.paymentId);
+    if (
+      !settled?.status?.transaction_verified ||
+      !settled.status.developer_completed ||
+      settled.status.cancelled ||
+      settled.status.user_cancelled ||
+      settled.transaction?.txid !== txid
+    ) {
+      console.error("[pi] payment not settled after complete", data.paymentId, res.status);
+      throw new Error("Pi has not confirmed this payment yet");
+    }
 
     if (!creditable) {
       console.error("[pi] completed non-creditable payment", data.paymentId);
