@@ -22,6 +22,7 @@
 - Cloud sync of gallery for signed-in users.
 
 ## Current request
+- [x] Add subtle Google Play coming-soon notes at the bottom of the worth guide and in the Account panel, without an install link or release-date promise; verified on desktop/mobile and while signed in.
 - [x] Add an illustrative vintage-camera resale walkthrough to the existing worth guide, without requiring a user photo or claiming a real scan; checked on desktop/mobile with working scan links.
 - [x] Update pricing to reflect visible resale features and existing plan limits without changing prices or billing rules; verified on desktop/mobile and covered by pricing regression tests.
 - [x] Fix only the two selected account-deletion error disclosures; five regression tests pass for failures and successful user-scoped deletion.

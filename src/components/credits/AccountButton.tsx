@@ -517,6 +517,10 @@ export function AccountButton({
               scanythingapp@gmail.com
             </a>
 
+            <p className="mt-4 text-center text-xs text-muted-foreground">
+              Coming soon to Google Play
+            </p>
+
             <p className="mt-3 text-center text-[10px] text-muted-foreground opacity-60">
               © {new Date().getFullYear()} Scanything. All rights reserved.
             </p>

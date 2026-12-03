@@ -190,6 +190,10 @@ function WorthGuidePage() {
             ))}
           </section>
 
+          <p className="mt-10 text-sm text-muted-foreground">
+            Scanything for Android — coming soon to Google Play.
+          </p>
+
           <p className="mt-12 text-sm text-muted-foreground">
             Pricing a whole room or a house clearance? Read the{" "}
             <Link to="/blog/resale-guide" className="text-primary underline">
