@@ -131,6 +131,7 @@ export type PlayPurchaseState = {
   /** 0 = purchased, 1 = cancelled, 2 = pending */
   purchaseState: number | null;
   acknowledged: boolean;
+  obfuscatedAccountId: string | null;
 };
 
 function extractDisabledApiError(body: string): string | null {
@@ -177,8 +178,10 @@ export async function verifyPlayProductPurchase(
     orderId?: string;
     purchaseState?: number;
     acknowledgementState?: number;
+    obfuscatedExternalAccountId?: string;
   };
   return {
+    obfuscatedAccountId: data.obfuscatedExternalAccountId ?? null,
     valid: data.purchaseState === 0,
     orderId: data.orderId ?? null,
     purchaseState: data.purchaseState ?? null,
@@ -212,6 +215,7 @@ export type PlaySubscriptionState = {
   acknowledged: boolean;
   autoRenewing: boolean;
   obfuscatedAccountId: string | null;
+  isTest: boolean;
 };
 
 /** Verifies a Google Play subscription token with the Play Developer API. */
@@ -238,6 +242,7 @@ export async function verifyPlaySubscriptionPurchase(
     acknowledgementState?: number;
     autoRenewing?: boolean;
     obfuscatedExternalAccountId?: string;
+    purchaseType?: number;
   };
 
   const now = Date.now();
@@ -252,6 +257,8 @@ export async function verifyPlaySubscriptionPurchase(
     acknowledged: data.acknowledgementState === 1,
     autoRenewing: data.autoRenewing ?? false,
     obfuscatedAccountId: data.obfuscatedExternalAccountId ?? null,
+    // Google reports purchaseType 0 for license-tester purchases; real ones omit it.
+    isTest: data.purchaseType === 0,
   };
 }
 

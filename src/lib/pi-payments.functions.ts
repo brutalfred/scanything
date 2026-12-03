@@ -201,6 +201,15 @@ export const piApprovePayment = createServerFn({ method: "POST" })
     }
 
     if (creditable && pack) {
+      // Never overwrite an existing record: a payment ID is bound to its first owner.
+      const { data: prior } = await supabaseAdmin
+        .from("pi_payments")
+        .select("user_id")
+        .eq("payment_id", data.paymentId)
+        .maybeSingle();
+      if (prior && prior.user_id !== context.userId) {
+        throw new Error("This payment belongs to a different account");
+      }
       const { error: insertError } = await supabaseAdmin.from("pi_payments").upsert(
         {
           payment_id: data.paymentId,
@@ -210,7 +219,7 @@ export const piApprovePayment = createServerFn({ method: "POST" })
           amount_pi: amount,
           status: "approved",
         },
-        { onConflict: "payment_id" },
+        { onConflict: "payment_id", ignoreDuplicates: true },
       );
       if (insertError) console.error("[pi] record failed", data.paymentId, insertError);
     }

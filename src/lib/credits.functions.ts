@@ -97,9 +97,14 @@ export const claimSignupGrant = createServerFn({ method: "POST" })
     }
 
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data: rpcData, error } = await supabaseAdmin.rpc("claim_signup_grant_for", {
+    const { getRequestIP } = await import("@tanstack/react-start/server");
+    const { createHash } = await import("node:crypto");
+    const ip = getRequestIP({ xForwardedFor: true }) ?? "unknown";
+    const ipHash = createHash("sha256").update(`scanything-signup:${ip}`).digest("hex");
+    const { data: rpcData, error } = await supabaseAdmin.rpc("claim_signup_grant_v2", {
       _user_id: context.userId,
       _device_hash: data.deviceHash,
+      _ip_hash: ipHash,
     });
     if (error) throw new Error(error.message);
     const row = Array.isArray(rpcData) ? rpcData[0] : rpcData;

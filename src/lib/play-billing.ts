@@ -72,6 +72,7 @@ export async function buyWithPlay(productId: string): Promise<number> {
       productType: PURCHASE_TYPE.INAPP,
       isConsumable: true,
       quantity: 1,
+      appAccountToken: await accountTag(),
     });
   } catch (error) {
     const detail = error instanceof Error ? error.message : String(error);

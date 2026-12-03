@@ -25,12 +25,16 @@ export const redeemPlayPurchase = createServerFn({ method: "POST" })
     const credits = CREDITS_BY_PLAY_PRODUCT[data.productId];
     if (!credits) throw new Error("Unknown product");
 
-    const { verifyPlayProductPurchase, acknowledgePlayPurchase } = await import(
+    const { verifyPlayProductPurchase, acknowledgePlayPurchase, playAccountTag } = await import(
       "@/lib/play-billing.server"
     );
 
     const verified = await verifyPlayProductPurchase(data.productId, data.purchaseToken);
     if (!verified.valid) throw new Error("Purchase is not completed");
+    // The token must have been bought by this account (tag set at checkout).
+    if (verified.obfuscatedAccountId !== (await playAccountTag(context.userId))) {
+      throw new Error("This purchase belongs to a different account");
+    }
 
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: rows, error } = await supabaseAdmin.rpc("redeem_play_purchase", {
@@ -107,7 +111,8 @@ export const redeemPlaySubscription = createServerFn({ method: "POST" })
       status: "active",
       current_period_start: verified.startTime,
       current_period_end: verified.expiryTime,
-      environment: data.environment,
+      // Derived from Google's record, never from the client.
+      environment: verified.isTest ? "sandbox" : "live",
     });
 
     if (error) throw new Error(error.message);
