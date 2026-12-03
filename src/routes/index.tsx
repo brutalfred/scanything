@@ -53,6 +53,7 @@ import {
   Aperture,
   MoveHorizontal,
   WifiOff,
+  CirclePlus,
 } from "lucide-react";
 
 import { toast } from "sonner";
@@ -2101,6 +2102,15 @@ function Scanner() {
 
 
 
+            <button
+              type="button"
+              onClick={credits.openSheet}
+              aria-label="Top up credits"
+              title="Top up credits"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-primary/40 bg-card text-primary gold-glow transition-colors hover:bg-accent"
+            >
+              <CirclePlus className="h-4 w-4" />
+            </button>
           </div>
         </div>
         <div className="h-px w-full gold-line opacity-80" />
