@@ -1,9 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { Camera, ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 const URL = "https://scanything.app/guides/what-is-it-worth";
 const TITLE = "What Is It Worth? How to Value an Item With an App";
 const DESCRIPTION =
-  "A short guide to finding out what an item is worth with a price scanner app: scan it, check the resale range, then adjust for condition.";
+  "Find out what an item is worth with Scanything: scan it, check its resale range and adjust for condition, with a worked vintage-camera pricing example.";
 
 const STEPS = [
   {
@@ -99,12 +101,83 @@ function WorthGuidePage() {
                 <p className="mt-1 leading-relaxed text-muted-foreground">{s.text}</p>
               </div>
             ))}
-            <Link
-              to="/"
-              className="inline-block rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90"
-            >
-              Scan an item now
-            </Link>
+            <Button asChild>
+              <Link to="/">Scan an item now <ArrowRight aria-hidden="true" /></Link>
+            </Button>
+          </section>
+
+          <section className="mt-12 border-y border-border/40 py-8" aria-labelledby="camera-example-title">
+            <p className="text-xs font-semibold uppercase text-primary">Worked example</p>
+            <h2 id="camera-example-title" className="mt-2 text-2xl font-semibold">
+              What is a vintage Polaroid camera worth?
+            </h2>
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              Imagine finding a Polaroid Sun 660 AF at a thrift store. Here is how to turn an
+              initial identification into a sensible resale-price starting point.
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              This is an illustrative walkthrough, not a recorded Scanything scan. All dollar
+              amounts below are hypothetical USD examples, not current market prices or verified sales.
+            </p>
+
+            <figure className="my-6 rounded-lg border border-border/40 bg-card p-5 text-card-foreground">
+              <div className="flex items-center gap-3">
+                <Camera className="size-8 shrink-0 text-primary" aria-hidden="true" />
+                <div className="min-w-0">
+                  <p className="text-xs uppercase text-muted-foreground">Illustrative result</p>
+                  <h3 className="mt-1 text-lg font-semibold">Polaroid Sun 660 AF</h3>
+                  <p className="text-sm text-muted-foreground">Vintage instant camera</p>
+                </div>
+              </div>
+              <dl className="mt-5 grid gap-4 border-t border-border/30 pt-4 sm:grid-cols-2">
+                <div>
+                  <dt className="text-sm text-muted-foreground">Example resale range</dt>
+                  <dd className="mt-1 text-2xl font-semibold text-primary">$40–$75 USD</dd>
+                </div>
+                <div>
+                  <dt className="text-sm text-muted-foreground">Condition still to verify</dt>
+                  <dd className="mt-1 font-medium">Untested, light cosmetic wear</dd>
+                </div>
+              </dl>
+              <figcaption className="mt-4 text-xs leading-relaxed text-muted-foreground">
+                An estimate is a starting point; identification alone does not confirm that the camera works.
+              </figcaption>
+            </figure>
+
+            <ol className="space-y-5">
+              <li>
+                <h3 className="text-lg font-semibold">1. Confirm the model</h3>
+                <p className="mt-1 leading-relaxed text-muted-foreground">
+                  Check the printed Sun 660 AF name and photograph its labels for Analyze further.
+                  A similar-looking camera may have a different resale value.
+                </p>
+              </li>
+              <li>
+                <h3 className="text-lg font-semibold">2. Separate appearance from working condition</h3>
+                <p className="mt-1 leading-relaxed text-muted-foreground">
+                  Inspect the body and film compartment. If you have compatible film, test whether
+                  it takes and ejects a photo and whether the flash works. Without a test, describe
+                  it as untested rather than working; do not assume the top of the estimate applies.
+                </p>
+              </li>
+              <li>
+                <h3 className="text-lg font-semibold">3. Compare sold items before setting a price</h3>
+                <p className="mt-1 leading-relaxed text-muted-foreground">
+                  Look up recent eBay sold listings for the exact model in your country, matching
+                  condition and included accessories. Asking prices alone do not show what buyers paid.
+                  If comparable untested cameras had sold for $35–$45, that would be a better reference
+                  for this find than a $75 tested example. Those amounts are hypothetical; use the
+                  actual sold listings you find.
+                </p>
+              </li>
+            </ol>
+            <p className="mt-6 border-l-2 border-primary pl-4 leading-relaxed text-muted-foreground">
+              Before buying to flip, subtract your purchase price, selling fees, packing and any
+              shipping you pay from the expected sale price. The resale estimate is not your profit.
+            </p>
+            <Button asChild className="mt-6">
+              <Link to="/">Check your own thrift find <ArrowRight aria-hidden="true" /></Link>
+            </Button>
           </section>
 
           <section className="mt-12 space-y-4">
