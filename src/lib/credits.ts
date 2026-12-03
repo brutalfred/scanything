@@ -39,7 +39,7 @@ export const CREDIT_LABELS: Record<CreditReason, string> = {
 
 
 
-export const SIGNUP_GRANT = 10;
+export const SIGNUP_GRANT = 20;
 
 
 export const INSUFFICIENT_CREDITS = "insufficient_credits";

@@ -85,7 +85,7 @@ function AuthPage() {
           );
           return;
         }
-        toast.success(`Account created — ${SIGNUP_GRANT} free trial credits added.`);
+        toast.success(`Account created — claim your ${SIGNUP_GRANT} free welcome credits in the app.`);
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
@@ -130,6 +130,11 @@ function AuthPage() {
           <div className="camera-flash" aria-hidden="true" />
         </div>
       <div className="gold-glow gold-line w-full max-w-sm rounded-2xl border-2 border-primary/70 bg-white p-6 text-black">
+        {mode !== "forgot" && (
+          <p className="mb-4 text-center text-sm">
+            New accounts get {SIGNUP_GRANT} free welcome credits.
+          </p>
+        )}
         {piMode ? (
           <>
             <PiSignInButton />

@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { SIGNUP_GRANT } from "@/lib/credits";
 
 export type PiProfile = { uid: string; username: string | null };
 
@@ -38,8 +39,6 @@ export type PiSignInResult = {
   creditsGranted: number;
   referralStatus: "none" | "redeemed" | "invalid_code" | "already_redeemed" | "self_referral";
 };
-
-const PI_SIGNUP_GRANT = 10;
 
 /**
  * Signs a Pi Browser user into their Pi-backed Scanything account,
@@ -106,10 +105,10 @@ export const piSignIn = createServerFn({ method: "POST" })
       // issued here — the ledger reason keeps it to once per account.
       const { data: balance } = await supabaseAdmin.rpc("grant_credits", {
         _user_id: userId,
-        _amount: PI_SIGNUP_GRANT,
+        _amount: SIGNUP_GRANT,
         _reason: "signup_grant",
       });
-      if (balance != null) creditsGranted += PI_SIGNUP_GRANT;
+      if (balance != null) creditsGranted += SIGNUP_GRANT;
     }
 
     // Referral invites work the same for Pi users as for everyone else.

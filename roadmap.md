@@ -20,3 +20,6 @@
 - Receipt / business-card / plant / wine label recognizers built on the scan pipeline.
 - Barcode-driven resale sourcing (sold-comps lookup, keep list, price alerts).
 - Cloud sync of gallery for signed-in users.
+
+## Current request
+- [ ] Set the new-account welcome reward to 20 credits on standard and Pi signup, update app text, and verify the grant.

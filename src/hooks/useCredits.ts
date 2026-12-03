@@ -9,7 +9,7 @@ import {
   type CreditState,
 } from "@/lib/credits.functions";
 import { getDeviceHash } from "@/lib/device-id";
-import { CREDIT_COSTS, type CreditReason } from "@/lib/credits";
+import { CREDIT_COSTS, SIGNUP_GRANT, type CreditReason } from "@/lib/credits";
 
 
 export function useCredits() {
@@ -59,7 +59,7 @@ export function useCredits() {
           ledger: prev?.ledger ?? [],
         }));
         if (result.status === "granted") {
-          toast.success(`${result.balance} free trial credits added — enjoy!`);
+          toast.success(`${SIGNUP_GRANT} free welcome credits added — enjoy!`);
         } else if (result.status === "device_used") {
           setTrialNotice(
             "The free trial has already been used on this device. Buy credits to keep scanning.",
