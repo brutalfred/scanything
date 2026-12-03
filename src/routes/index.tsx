@@ -164,6 +164,8 @@ export const Route = createFileRoute("/")({
         property: "og:description",
         content: "Point your camera at any item to see what it's worth. Scanything's AI price scanner app identifies items and estimates resale value in seconds.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Index,

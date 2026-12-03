@@ -9,6 +9,11 @@ export const Route = createFileRoute("/auth/pi-callback")({
   head: () => ({
     meta: [
       { title: "Signing in with Pi — Scanything" },
+      { name: "description", content: "Complete your Pi Network sign-in to access your Scanything account and scan credits." },
+      { property: "og:title", content: "Signing in with Pi — Scanything" },
+      { property: "og:description", content: "Complete your Pi Network sign-in to access your Scanything account and scan credits." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
     ],
   }),

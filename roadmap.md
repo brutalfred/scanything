@@ -22,4 +22,4 @@
 - Cloud sync of gallery for signed-in users.
 
 ## Current request
-- [ ] Set the new-account welcome reward to 20 credits on standard and Pi signup, update app text, and verify the grant.
+- [x] Set the new-account welcome reward to 20 credits on standard and Pi signup, update app text, and verify the grant.
