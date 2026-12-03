@@ -2805,19 +2805,20 @@ function Scanner() {
                   <p className="mb-2">Sign in for your {SIGNUP_GRANT} free credits and get started.</p>
                   <PiSignInButton className="mb-2 w-full rounded-full bg-primary px-4 py-1.5 text-xs font-semibold text-primary-foreground hover:bg-primary/90 disabled:opacity-50" />
                   {!piMode && (
+                  <Button asChild className="h-auto w-full rounded-full px-4 py-1.5 text-xs font-semibold">
                   <Link
                     to="/auth"
-                    className="inline-flex items-center justify-center rounded-full bg-primary px-4 py-1.5 text-xs font-semibold text-primary-foreground hover:bg-primary/90"
                   >
                     {t("signIn")}
                   </Link>
+                  </Button>
                   )}
                 </div>
               )}
 
 
               {error && (
-                <div className="pointer-events-none absolute inset-x-2 bottom-2 rounded-md bg-black/80 p-2 text-center text-xs text-white">
+                <div className="pointer-events-none absolute inset-x-2 top-1/2 -translate-y-1/2 rounded-md bg-background/80 p-2 text-center text-xs text-foreground">
                   {error}
                 </div>
               )}

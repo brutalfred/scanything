@@ -23,3 +23,4 @@
 
 ## Current request
 - [x] Set the new-account welcome reward to 20 credits on standard and Pi signup, update app text, and verify the grant.
+- [x] Match homepage Sign in to the Pi button size and center the no-camera message in the photo box (verified at desktop and mobile widths).
