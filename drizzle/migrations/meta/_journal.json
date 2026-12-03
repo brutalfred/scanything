@@ -15,6 +15,13 @@
       "when": 1796256923540,
       "tag": "0001_signup_grant_ip_limit",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796264290602,
+      "tag": "0002_checkin_reward_25",
+      "breakpoints": true
     }
   ]
 }

@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
 export const CHECKIN_GOAL = 7;
-export const CHECKIN_REWARD = 10;
+export const CHECKIN_REWARD = 25;
 
 export type CheckinState = {
   currentStreak: number;
