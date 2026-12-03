@@ -88,7 +88,8 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { CreditsProvider, useCreditsContext } from "@/components/credits/CreditsProvider";
-import { CreditMeter } from "@/components/credits/CreditMeter";
+import { CreditMeter, creditTone } from "@/components/credits/CreditMeter";
+import { cn } from "@/lib/utils";
 import { WatchAdButton } from "@/components/credits/WatchAdButton";
 import { adsAvailable } from "@/lib/admob";
 
@@ -2355,7 +2356,7 @@ function Scanner() {
                 <WatchAdButton
                   signedIn={credits.signedIn}
                   variant="compact"
-                  className="rounded-l-none -ml-px"
+                  className={cn("rounded-l-none -ml-px", creditTone(credits.balance))}
                 />
               </div>
               {!isGuest && !TOOL_MODES.includes(mode) && (

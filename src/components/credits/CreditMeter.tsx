@@ -2,6 +2,18 @@ import { Coins } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { AnimatedCount } from "./AnimatedCount";
 
+/**
+ * Colour tone for a credit balance. Shared with the attached "+5" ad tab so
+ * both halves of the joined control always match.
+ */
+export function creditTone(balance: number) {
+  return balance <= 0
+    ? "text-destructive border-destructive/50"
+    : balance < 20
+      ? "text-amber-400 border-amber-400/40"
+      : "text-primary border-primary/40";
+}
+
 export function CreditMeter({
   balance,
   loading,
@@ -15,12 +27,7 @@ export function CreditMeter({
   onClick?: () => void;
   className?: string;
 }) {
-  const tone =
-    balance <= 0
-      ? "text-destructive border-destructive/50"
-      : balance < 20
-        ? "text-amber-400 border-amber-400/40"
-        : "text-primary border-primary/40";
+  const tone = creditTone(balance);
 
   return (
     <button

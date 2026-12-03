@@ -77,14 +77,14 @@ export function WatchAdButton({
         aria-label="Watch an ad for 5 credits"
         title="Watch an ad for 5 credits"
         className={cn(
-          "inline-flex items-center gap-1 rounded-full border border-primary/40 bg-card/60 px-2.5 py-1 text-xs font-semibold text-primary gold-glow backdrop-blur transition-colors hover:bg-primary/10 disabled:opacity-50",
+          "inline-flex items-center gap-1.5 rounded-full border border-primary/40 bg-card/60 px-3 py-1.5 text-sm font-semibold tabular-nums text-primary backdrop-blur transition-colors hover:bg-primary/10 disabled:opacity-50",
           className,
         )}
       >
         {busy ? (
-          <Loader2 className="h-3.5 w-3.5 animate-spin" />
+          <Loader2 className="h-4 w-4 animate-spin" />
         ) : (
-          <Clapperboard className="h-3.5 w-3.5" />
+          <Clapperboard className="h-4 w-4" />
         )}
         +5
       </button>
