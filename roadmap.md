@@ -22,6 +22,7 @@
 - Cloud sync of gallery for signed-in users.
 
 ## Current request
+- [x] Update pricing to reflect visible resale features and existing plan limits without changing prices or billing rules; verified on desktop/mobile and covered by pricing regression tests.
 - [x] Fix only the two selected account-deletion error disclosures; five regression tests pass for failures and successful user-scoped deletion.
 - [x] Remove Pi sign-in from the homepage; keep the homepage Sign in button in every browser and show Pi sign-in only inside Pi Browser on the sign-in page.
 - [x] Set the new-account welcome reward to 20 credits on standard and Pi signup, update app text, and verify the grant.
