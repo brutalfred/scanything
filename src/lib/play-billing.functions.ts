@@ -83,23 +83,29 @@ export const redeemPlaySubscription = createServerFn({ method: "POST" })
       "@/lib/play-billing.server"
     );
 
-    const verified = await verifyPlaySubscriptionPurchase(data.productId, data.purchaseToken);
-    if (!verified.valid) throw new Error("Subscription is not active");
-    // The token must have been bought by this account (tag set at checkout).
-    if (verified.obfuscatedAccountId !== (await playAccountTag(context.userId))) {
-      throw new Error("This subscription belongs to a different account");
-    }
-
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
+    // Check our own records first so tokens already bound to an account are
+    // never sent to Google with the app's publisher credentials again.
     const { data: existing } = await supabaseAdmin
       .from("play_subscriptions")
-      .select("id")
+      .select("user_id")
       .eq("purchase_token", data.purchaseToken)
       .maybeSingle();
 
     if (existing) {
+      if (existing.user_id !== context.userId) {
+        throw new Error("This subscription belongs to a different account");
+      }
       return { status: "already_redeemed", plan };
+    }
+
+    const verified = await verifyPlaySubscriptionPurchase(data.productId, data.purchaseToken);
+    // The token must have been bought by this account (tag set at checkout).
+    // Same generic error for every failure so the endpoint reveals nothing
+    // about tokens belonging to other buyers.
+    if (!verified.valid || verified.obfuscatedAccountId !== (await playAccountTag(context.userId))) {
+      throw new Error("Subscription could not be verified for this account");
     }
 
     const { error } = await supabaseAdmin.from("play_subscriptions").insert({
