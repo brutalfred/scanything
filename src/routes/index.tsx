@@ -107,6 +107,8 @@ import { AiConsentModal } from "@/components/AiConsentModal";
 import { useAiConsent } from "@/hooks/useAiConsent";
 import { ScanHistorySheet } from "@/components/credits/ScanHistorySheet";
 import { GallerySheet } from "@/components/GallerySheet";
+import { FlipCalculator } from "@/components/resale/FlipCalculator";
+import { sortByResaleValue } from "@/lib/flip";
 import { PhotoEditor } from "@/components/PhotoEditor";
 import { savePhoto as saveGalleryPhoto } from "@/lib/gallery";
 import { PHOTO_FILTERS, filterCss } from "@/lib/photo-filters";
@@ -3520,9 +3522,9 @@ function Scanner() {
                   const sellable = resaleItems.filter((it) => it.resale?.verdict === "sell");
                   const sellTotal = sellable.reduce((s, it) => s + (it.resale?.typical ?? 0), 0);
                   return (
-                    <div className="mb-3 rounded-xl border border-primary/40 bg-primary/5 p-3">
+                    <div className="sticky top-2 z-10 mb-3 rounded-xl border border-primary/40 bg-card/95 p-3 shadow-sm backdrop-blur-sm">
                       <div className="text-xs font-medium text-muted-foreground">
-                        Estimated resale value in this shot
+                        Haul summary · {visibleItems.length} items detected
                       </div>
                       <div className="mt-0.5 text-2xl font-bold text-primary tabular-nums">
                         ${total}
@@ -3531,6 +3533,12 @@ function Scanner() {
                         {sellable.length} of {resaleItems.length} items worth listing · ~$
                         {sellTotal} from those
                       </p>
+                      {sellable[0] && (
+                        <p className="mt-0.5 text-[11px] font-medium text-primary">
+                          Best pick: {sortByResaleValue(sellable)[0]?.name} (~$
+                          {sortByResaleValue(sellable)[0]?.resale?.typical}) · sorted by value
+                        </p>
+                      )}
                     </div>
                   );
                 })()}
@@ -3556,7 +3564,7 @@ function Scanner() {
                 </div>
                 {listTab === "items" ? (
                   <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                    {visibleItems.map((it, i) => (
+                    {sortByResaleValue(visibleItems).map((it, i) => (
                       <PhotoItemCard
                         key={i}
                         item={it}
@@ -4558,6 +4566,22 @@ function DetailPanel({
                 {item.resale.reason && (
                   <p className="mt-1.5 text-xs text-muted-foreground">{item.resale.reason}</p>
                 )}
+                {"modelCode" in item && item.modelCode && (
+                  <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
+                    <span className="rounded-full border border-primary/50 bg-background px-2 py-0.5 font-mono text-foreground">
+                      Model/Code: {item.modelCode}
+                    </span>
+                    <a
+                      href={`https://www.ebay.com/sch/i.html?_nkw=${encodeURIComponent(item.modelCode)}&LH_Sold=1&LH_Complete=1`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-medium text-primary underline-offset-2 hover:underline"
+                    >
+                      eBay sold comps for this code
+                    </a>
+                  </div>
+                )}
+                <FlipCalculator sellPrice={item.resale.typical} />
                 <div className="mt-3">
                   <h3 className="text-xs font-medium text-primary">{t("whereToSell")}</h3>
                   <DropdownMenu>
@@ -4827,7 +4851,7 @@ function DetailPanel({
             <div className="mt-4 rounded-lg border border-border bg-background/60 p-3">
               <h3 className="text-xs font-medium text-foreground">{t("priceCompare")}</h3>
               <div className="mt-2 grid grid-cols-2 gap-2">
-                {getPriceCompareLinks(name).map((l) => (
+                {getPriceCompareLinks("modelCode" in item && item.modelCode ? `${name} ${item.modelCode}` : name).map((l) => (
                   <a
                     key={l.label}
                     href={l.url}

@@ -34,6 +34,8 @@ export type DetectedItem = {
   searchUrl: string;
   infoUrl: string;
   officialUrl?: string;
+  /** Exact model / style / set / ISBN code read from the item, when visible. */
+  modelCode?: string;
   confidence: number; // 0..100
   box: { x: number; y: number; w: number; h: number }; // 0..1 normalized (top-left)
   resale?: ResaleInfo;
@@ -87,6 +89,7 @@ For each object, respond with a compact JSON object matching:
       "currency": "USD",
       "searchUrl": "https://www.google.com/search?q=<url-encoded query to buy the item>",
       "infoUrl": "https://en.wikipedia.org/wiki/<topic>  OR a relevant homepage/wikipedia URL",
+      "modelCode": "exact model number, sneaker style code (e.g. DD1391-100), LEGO set number, ISBN, or vintage hallmark ONLY if readable on the item or its label/box; otherwise empty string. Never guess.",
       "confidence": integer 0-100 — how certain you are that this identification is correct,
       "box": { "x": 0..1, "y": 0..1, "w": 0..1, "h": 0..1 }
     }
@@ -109,7 +112,7 @@ RESALE MODE — this scan is for someone deciding what is worth selling. For EVE
   "verdict": "sell" | "keep",
   "reason": "one short sentence — why it is or isn't worth listing (demand, effort, shipping, typical payout)"
 }
-Use real second-hand marketplace prices (eBay sold listings, Facebook Marketplace, Etsy for vintage/handmade), NOT retail. Be conservative and honest — most everyday used items sell for far less than retail. Set verdict to "keep" when typical resale is under about $15 or when shipping/effort would eat the payout. Also mention brand/model in the description whenever you can see it, since that drives resale value.`;
+Use real second-hand marketplace prices (eBay sold listings, Facebook Marketplace, Etsy for vintage/handmade), NOT retail. Be conservative and honest — most everyday used items sell for far less than retail. Set verdict to "keep" when typical resale is under about $15 or when shipping/effort would eat the payout. Also mention brand/model in the description whenever you can see it, since that drives resale value. Look hard for printed model numbers, style codes on shoe tongue/box labels, set numbers, ISBNs and hallmarks and put them in "modelCode" — exact codes give far more accurate sold comps.`;
 
 
 const QUICK_SYSTEM = `You are a REAL-TIME object spotter. Look at the photo and quickly name every distinct object you can identify, at any size. There is no maximum — name as many as you can see, starting with objects near the CENTER of the frame.
@@ -363,6 +366,11 @@ function cleanOfficialUrl(raw: unknown): string {
   return s.slice(0, 500);
 }
 
+function cleanModelCode(v: unknown): string {
+  const s = String(v ?? "").trim().slice(0, 40);
+  return /[0-9]/.test(s) ? s : "";
+}
+
 function normalizeFull(it: DetectedItem): DetectedItem {
   return {
     name: String(it.name ?? "Unknown"),
@@ -378,6 +386,7 @@ function normalizeFull(it: DetectedItem): DetectedItem {
       it.infoUrl ||
       `https://en.wikipedia.org/wiki/Special:Search?search=${encodeURIComponent(String(it.name ?? ""))}`,
     officialUrl: cleanOfficialUrl(it.officialUrl),
+    ...(cleanModelCode(it.modelCode) ? { modelCode: cleanModelCode(it.modelCode) } : {}),
     confidence: clampPct(it.confidence),
     box: {
       x: clamp01(it.box.x),
