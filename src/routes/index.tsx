@@ -151,16 +151,16 @@ import {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Scanything — AI analysis" },
+      { title: "Scanything — What Is It Worth? AI Price Scanner App" },
       {
         name: "description",
         content:
-          "Scan anything and get identification, information, price estimations and links",
+          "Point your camera at any item to see what it's worth. Scanything's AI price scanner app identifies items and estimates resale value in seconds.",
       },
-      { property: "og:title", content: "Scanything — AI analysis" },
+      { property: "og:title", content: "Scanything — What Is It Worth? AI Price Scanner App" },
       {
         property: "og:description",
-        content: "Scan anything and get identification, information, price estimations and links",
+        content: "Point your camera at any item to see what it's worth. Scanything's AI price scanner app identifies items and estimates resale value in seconds.",
       },
     ],
   }),
