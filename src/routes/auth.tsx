@@ -146,7 +146,6 @@ function AuthPage() {
         ) : (
           mode !== "forgot" && (
             <>
-              <PiSignInButton />
               <button
                 type="button"
                 onClick={google}
