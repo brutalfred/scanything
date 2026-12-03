@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Rewarded-ad credits are granted only by the AdMob SSV callback (/api/public/admob/ssv, signature-verified); the client never grants them. Why: client claims can be forged.
+- Android releases use R8 minification and resource shrinking with the optimized default rules; retain library consumer rules and WebView bridge annotations rather than blanket SDK keep rules. Why: protect native integration while allowing effective release optimization.
