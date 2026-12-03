@@ -3674,6 +3674,12 @@ function Scanner() {
 
           </div>
         )}
+        {!piMode && (
+          <nav aria-label="Guides" className="mx-auto mt-8 flex max-w-md flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
+            <Link to="/guides/what-is-it-worth" className="underline hover:text-foreground">What is it worth? Price guide</Link>
+            <Link to="/blog/resale-guide" className="underline hover:text-foreground">Resale guide</Link>
+          </nav>
+        )}
       </main>
 
 

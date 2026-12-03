@@ -23,6 +23,7 @@ import { Route as AccountDataRouteImport } from './routes/account.data'
 import { Route as AccountDeleteRouteImport } from './routes/account.delete'
 import { Route as AuthPiCallbackRouteImport } from './routes/auth.pi-callback'
 import { Route as BlogResaleGuideRouteImport } from './routes/blog.resale-guide'
+import { Route as GuidesWhatIsItWorthRouteImport } from './routes/guides.what-is-it-worth'
 import { Route as ApiPublicAdmobSsvRouteImport } from './routes/api/public/admob/ssv'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 
@@ -96,6 +97,11 @@ const BlogResaleGuideRoute = BlogResaleGuideRouteImport.update({
   path: '/blog/resale-guide',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GuidesWhatIsItWorthRoute = GuidesWhatIsItWorthRouteImport.update({
+  id: '/guides/what-is-it-worth',
+  path: '/guides/what-is-it-worth',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicAdmobSsvRoute = ApiPublicAdmobSsvRouteImport.update({
   id: '/api/public/admob/ssv',
   path: '/api/public/admob/ssv',
@@ -123,6 +129,7 @@ export interface FileRoutesByFullPath {
   '/account/delete': typeof AccountDeleteRoute
   '/auth/pi-callback': typeof AuthPiCallbackRoute
   '/blog/resale-guide': typeof BlogResaleGuideRoute
+  '/guides/what-is-it-worth': typeof GuidesWhatIsItWorthRoute
   '/api/public/admob/ssv': typeof ApiPublicAdmobSsvRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
@@ -141,6 +148,7 @@ export interface FileRoutesByTo {
   '/account/delete': typeof AccountDeleteRoute
   '/auth/pi-callback': typeof AuthPiCallbackRoute
   '/blog/resale-guide': typeof BlogResaleGuideRoute
+  '/guides/what-is-it-worth': typeof GuidesWhatIsItWorthRoute
   '/api/public/admob/ssv': typeof ApiPublicAdmobSsvRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
@@ -160,6 +168,7 @@ export interface FileRoutesById {
   '/account/delete': typeof AccountDeleteRoute
   '/auth/pi-callback': typeof AuthPiCallbackRoute
   '/blog/resale-guide': typeof BlogResaleGuideRoute
+  '/guides/what-is-it-worth': typeof GuidesWhatIsItWorthRoute
   '/api/public/admob/ssv': typeof ApiPublicAdmobSsvRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
@@ -180,6 +189,7 @@ export interface FileRouteTypes {
     | '/account/delete'
     | '/auth/pi-callback'
     | '/blog/resale-guide'
+    | '/guides/what-is-it-worth'
     | '/api/public/admob/ssv'
     | '/api/public/payments/webhook'
   fileRoutesByTo: FileRoutesByTo
@@ -198,6 +208,7 @@ export interface FileRouteTypes {
     | '/account/delete'
     | '/auth/pi-callback'
     | '/blog/resale-guide'
+    | '/guides/what-is-it-worth'
     | '/api/public/admob/ssv'
     | '/api/public/payments/webhook'
   id:
@@ -216,6 +227,7 @@ export interface FileRouteTypes {
     | '/account/delete'
     | '/auth/pi-callback'
     | '/blog/resale-guide'
+    | '/guides/what-is-it-worth'
     | '/api/public/admob/ssv'
     | '/api/public/payments/webhook'
   fileRoutesById: FileRoutesById
@@ -234,6 +246,7 @@ export interface RootRouteChildren {
   AccountDataRoute: typeof AccountDataRoute
   AccountDeleteRoute: typeof AccountDeleteRoute
   BlogResaleGuideRoute: typeof BlogResaleGuideRoute
+  GuidesWhatIsItWorthRoute: typeof GuidesWhatIsItWorthRoute
   ApiPublicAdmobSsvRoute: typeof ApiPublicAdmobSsvRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
 }
@@ -338,6 +351,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogResaleGuideRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/guides/what-is-it-worth': {
+      id: '/guides/what-is-it-worth'
+      path: '/guides/what-is-it-worth'
+      fullPath: '/guides/what-is-it-worth'
+      preLoaderRoute: typeof GuidesWhatIsItWorthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/admob/ssv': {
       id: '/api/public/admob/ssv'
       path: '/api/public/admob/ssv'
@@ -379,6 +399,7 @@ const rootRouteChildren: RootRouteChildren = {
   AccountDataRoute: AccountDataRoute,
   AccountDeleteRoute: AccountDeleteRoute,
   BlogResaleGuideRoute: BlogResaleGuideRoute,
+  GuidesWhatIsItWorthRoute: GuidesWhatIsItWorthRoute,
   ApiPublicAdmobSsvRoute: ApiPublicAdmobSsvRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
 }
