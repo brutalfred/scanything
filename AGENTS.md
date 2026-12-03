@@ -13,3 +13,4 @@
 - Android releases use R8 minification and resource shrinking with the optimized default rules; retain library consumer rules and WebView bridge annotations rather than blanket SDK keep rules. Why: protect native integration while allowing effective release optimization.
 - Flip profit math and haul sorting live in src/lib/flip.ts (tested in flip.test.js); UI only renders it. Why: fee rules stay testable in one place.
 - Welcome-credit amounts are shared through src/lib/credits.ts for UI and Pi signup, with a matching database migration and rollback integration test for standard signup. Why: every signup path and displayed amount must stay aligned.
+- Account deletion handlers replace all backend failures with generic errors; regression tests inject failures into both handlers. Why: callers must not receive internal database or authentication details.

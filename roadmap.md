@@ -22,6 +22,7 @@
 - Cloud sync of gallery for signed-in users.
 
 ## Current request
+- [x] Fix only the two selected account-deletion error disclosures; five regression tests pass for failures and successful user-scoped deletion.
 - [x] Remove Pi sign-in from the homepage; keep the homepage Sign in button in every browser and show Pi sign-in only inside Pi Browser on the sign-in page.
 - [x] Set the new-account welcome reward to 20 credits on standard and Pi signup, update app text, and verify the grant.
 - [x] Match homepage Sign in to the Pi button size and center the no-camera message in the photo box (verified at desktop and mobile widths).
