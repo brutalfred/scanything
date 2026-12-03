@@ -30,3 +30,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Private planning notes
+.lovable/plan/
+.lovable/plan.md
+.lovable/north-star/
+.lovable/drafts/
