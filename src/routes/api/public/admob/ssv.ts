@@ -13,14 +13,16 @@ export const Route = createFileRoute("/api/public/admob/ssv")({
         const params = await verifyAdmobSsv(url.search);
         if (!params) return new Response("invalid signature", { status: 403 });
 
-        const userId = params.get("user_id") ?? "";
+        // The reward goes to the owner of the one-time ticket in custom_data,
+        // never to a user id supplied by the device.
+        const sessionId = params.get("custom_data") ?? "";
         const txn = params.get("transaction_id") ?? "";
-        // Google's console "verify URL" test sends no user id; acknowledge it.
-        if (!UUID.test(userId) || !txn) return new Response("ok", { status: 200 });
+        // Google's console "verify URL" test sends no ticket; acknowledge it.
+        if (!UUID.test(sessionId) || !txn) return new Response("ok", { status: 200 });
 
         const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-        const { error } = await supabaseAdmin.rpc("claim_verified_ad_reward", {
-          _user_id: userId,
+        const { error } = await supabaseAdmin.rpc("claim_verified_ad_reward_session", {
+          _session_id: sessionId,
           _transaction_id: txn.slice(0, 200),
         });
         if (error) {

@@ -30,6 +30,23 @@ export const getAdRewardStatus = createServerFn({ method: "POST" })
   });
 
 /**
+ * Issues a one-time ticket tied to the signed-in account. The app passes it to
+ * AdMob as SSV custom data, and the verified callback credits only its owner.
+ */
+export const startAdRewardSession = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }): Promise<{ sessionId: string }> => {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data, error } = await supabaseAdmin
+      .from("ad_reward_sessions")
+      .insert({ user_id: context.userId })
+      .select("id")
+      .single();
+    if (error || !data) throw new Error("Could not start the ad. Please try again.");
+    return { sessionId: data.id };
+  });
+
+/**
  * Ad credits are granted only by Google's verified server callback
  * (/api/public/admob/ssv). This just reports the current state so the app can
  * show the new balance once the callback has landed.

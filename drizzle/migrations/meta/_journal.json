@@ -29,6 +29,13 @@
       "when": 1796267446162,
       "tag": "0003_signup_reward_20",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796270298432,
+      "tag": "0004_bind_ad_rewards_to_sessions",
+      "breakpoints": true
     }
   ]
 }

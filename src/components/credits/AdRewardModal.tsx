@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Loader2, Play, X } from "lucide-react";
 import { toast } from "sonner";
-import { claimAdReward, getAdRewardStatus } from "@/lib/ad-reward.functions";
+import { claimAdReward, getAdRewardStatus, startAdRewardSession } from "@/lib/ad-reward.functions";
 import { supabase } from "@/integrations/supabase/client";
 import { adsAvailable, showRewardedAd } from "@/lib/admob";
 
@@ -26,7 +26,8 @@ export function AdRewardModal({
         toast.error(`Daily limit reached — ${start.dailyLimit} ads per day.`);
         return;
       }
-      const earned = await showRewardedAd(auth.user.id);
+      const { sessionId } = await startAdRewardSession();
+      const earned = await showRewardedAd(sessionId);
       if (!earned) {
         toast.error("Ad closed early — no credits added.");
         return;

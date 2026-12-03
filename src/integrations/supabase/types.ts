@@ -61,6 +61,28 @@ export type Database = {
         }
         Relationships: []
       }
+      ad_reward_sessions: {
+        Row: {
+          created_at: string
+          id: string
+          used_at: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          used_at?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          used_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       ai_usage: {
         Row: {
           action: string
@@ -707,6 +729,10 @@ export type Database = {
       }
       claim_verified_ad_reward: {
         Args: { _transaction_id: string; _user_id: string }
+        Returns: string
+      }
+      claim_verified_ad_reward_session: {
+        Args: { _session_id: string; _transaction_id: string }
         Returns: string
       }
       ensure_credit_account: {
