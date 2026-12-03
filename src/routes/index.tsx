@@ -89,6 +89,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { CreditsProvider, useCreditsContext } from "@/components/credits/CreditsProvider";
 import { CreditMeter } from "@/components/credits/CreditMeter";
+import { WatchAdButton } from "@/components/credits/WatchAdButton";
 
 import { AccountButton } from "@/components/credits/AccountButton";
 import { PlanLogo } from "@/components/PlanLogo";
@@ -2346,6 +2347,7 @@ function Scanner() {
                 signedIn={credits.signedIn}
                 onClick={credits.openSheet}
               />
+              <WatchAdButton signedIn={credits.signedIn} variant="compact" />
               {!isGuest && !TOOL_MODES.includes(mode) && (
                 <button
                   onClick={() => setFilterOpen((o) => !o)}
