@@ -7,11 +7,13 @@ export function CreditMeter({
   loading,
   signedIn,
   onClick,
+  className,
 }: {
   balance: number;
   loading?: boolean;
   signedIn?: boolean;
   onClick?: () => void;
+  className?: string;
 }) {
   const tone =
     balance <= 0
@@ -30,6 +32,7 @@ export function CreditMeter({
         "flex items-center gap-1.5 rounded-full border bg-card/60 px-3 py-1.5 text-sm font-semibold tabular-nums backdrop-blur transition-colors",
         !signedIn && "cursor-default opacity-80",
         tone,
+        className,
       )}
     >
       <Coins className="h-4 w-4" />

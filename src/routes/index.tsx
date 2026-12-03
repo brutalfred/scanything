@@ -90,6 +90,7 @@ import {
 import { CreditsProvider, useCreditsContext } from "@/components/credits/CreditsProvider";
 import { CreditMeter } from "@/components/credits/CreditMeter";
 import { WatchAdButton } from "@/components/credits/WatchAdButton";
+import { adsAvailable } from "@/lib/admob";
 
 import { AccountButton } from "@/components/credits/AccountButton";
 import { PlanLogo } from "@/components/PlanLogo";
@@ -2341,13 +2342,22 @@ function Scanner() {
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
-              <CreditMeter
-                balance={credits.balance}
-                loading={credits.loading}
-                signedIn={credits.signedIn}
-                onClick={credits.openSheet}
-              />
-              <WatchAdButton signedIn={credits.signedIn} variant="compact" />
+              <div className="inline-flex items-center">
+                <CreditMeter
+                  balance={credits.balance}
+                  loading={credits.loading}
+                  signedIn={credits.signedIn}
+                  onClick={credits.openSheet}
+                  className={
+                    credits.signedIn && adsAvailable() ? "rounded-r-none" : undefined
+                  }
+                />
+                <WatchAdButton
+                  signedIn={credits.signedIn}
+                  variant="compact"
+                  className="rounded-l-none -ml-px"
+                />
+              </div>
               {!isGuest && !TOOL_MODES.includes(mode) && (
                 <button
                   onClick={() => setFilterOpen((o) => !o)}

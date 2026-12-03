@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Clapperboard, Loader2 } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
 import { claimAdReward, getAdRewardStatus, startAdRewardSession } from "@/lib/ad-reward.functions";
@@ -17,10 +18,12 @@ export function WatchAdButton({
   signedIn,
   variant = "full",
   onRewarded,
+  className,
 }: {
   signedIn: boolean;
   variant?: "full" | "icon" | "compact";
   onRewarded?: () => void;
+  className?: string;
 }) {
   const [busy, setBusy] = useState(false);
   const queryClient = useQueryClient();
@@ -73,7 +76,10 @@ export function WatchAdButton({
         disabled={busy}
         aria-label="Watch an ad for 5 credits"
         title="Watch an ad for 5 credits"
-        className="inline-flex items-center gap-1 rounded-full border border-primary/40 bg-card/60 px-2.5 py-1 text-xs font-semibold text-primary gold-glow backdrop-blur transition-colors hover:bg-primary/10 disabled:opacity-50"
+        className={cn(
+          "inline-flex items-center gap-1 rounded-full border border-primary/40 bg-card/60 px-2.5 py-1 text-xs font-semibold text-primary gold-glow backdrop-blur transition-colors hover:bg-primary/10 disabled:opacity-50",
+          className,
+        )}
       >
         {busy ? (
           <Loader2 className="h-3.5 w-3.5 animate-spin" />
