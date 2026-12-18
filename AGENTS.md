@@ -14,3 +14,4 @@
 - Flip profit math and haul sorting live in src/lib/flip.ts (tested in flip.test.js); UI only renders it. Why: fee rules stay testable in one place.
 - Welcome-credit amounts are shared through src/lib/credits.ts for UI and Pi signup, with a matching database migration and rollback integration test for standard signup. Why: every signup path and displayed amount must stay aligned.
 - Account deletion handlers replace all backend failures with generic errors; regression tests inject failures into both handlers. Why: callers must not receive internal database or authentication details.
+- The payment environment used to check a subscription before waiving credits is derived on the server (serverPaymentsEnvironment in src/lib/credits.server.ts), never taken from request input. Why: callers could otherwise pick test subscriptions to skip paying.

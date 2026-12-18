@@ -237,7 +237,6 @@ Look again at the SAME photo and find ONLY additional objects that were missed: 
           },
         ],
       }, context.userId),
-      data.environment as "sandbox" | "live",
     );
 
 
@@ -272,7 +271,6 @@ export const quickScan = createServerFn({ method: "POST" })
           },
         ],
       }, context.userId),
-      data.environment as "sandbox" | "live",
     );
 
     const parsed = safeParse<QuickResult>(content, { items: [] });
@@ -321,7 +319,6 @@ export const enrichItem = createServerFn({ method: "POST" })
           },
         ],
       }, context.userId),
-      data.environment as "sandbox" | "live",
     );
 
     const parsed = safeParse<Partial<DetectedItem>>(content, {});
@@ -495,7 +492,6 @@ export const analyzeFurther = createServerFn({ method: "POST" })
           },
         ],
       }, context.userId),
-      data.environment as "sandbox" | "live",
     );
     const parsed = safeParse<Partial<DeepAnalysis>>(content, {});
     const q = [parsed.brand, parsed.product, data.name].filter(Boolean).join(" ").trim();
@@ -540,7 +536,6 @@ export const translateText = createServerFn({ method: "POST" })
           { role: "user", content: `Translate to English: ${data.text}` },
         ],
       }, context.userId),
-      data.environment as "sandbox" | "live",
     );
     const parsed = safeParse<Partial<Translation>>(content, {});
     return {
@@ -593,7 +588,6 @@ export const analyzeDocument = createServerFn({ method: "POST" })
           },
         ],
       }, context.userId),
-      data.environment as "sandbox" | "live",
     );
 
 
@@ -683,7 +677,6 @@ export const summarizeDocument = createServerFn({ method: "POST" })
           },
           context.userId,
         ),
-      data.environment as "sandbox" | "live",
     );
     return { summary: String(content ?? "").trim() };
   });
@@ -912,7 +905,6 @@ export const askAboutItem = createServerFn({ method: "POST" })
           },
           context.userId,
         ),
-      data.environment as "sandbox" | "live",
     );
 
     return { answer: content.trim() || "I couldn't answer that. Try rephrasing the question." };
@@ -1007,7 +999,6 @@ export const authenticateItem = createServerFn({ method: "POST" })
           },
           context.userId,
         ),
-      data.environment as "sandbox" | "live",
     );
 
     const parsed = safeParse<Partial<AuthReport>>(content, {});

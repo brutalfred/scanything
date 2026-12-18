@@ -45,6 +45,16 @@ function isActiveRow(row: {
   return active || grace;
 }
 
+/**
+ * Which payment environment this deployment serves. Decided by the build the
+ * server runs in, never by the caller: test subscriptions must not unlock
+ * paid scans on the live app.
+ */
+export function serverPaymentsEnvironment(): "sandbox" | "live" {
+  const token = import.meta.env["VITE_PAYMENTS_CLIENT_TOKEN"] as string | undefined;
+  return token?.startsWith("test_") ? "sandbox" : "live";
+}
+
 export async function getActiveUserPlan(
   userId: string,
   environment?: "sandbox" | "live",
@@ -101,7 +111,6 @@ export async function withCredits<T>(
   reason: CreditReason,
   userId: string,
   fn: () => Promise<T>,
-  environment?: "sandbox" | "live",
 ): Promise<T> {
   if (!userId) throw new Error("Unauthorized");
 
@@ -127,7 +136,7 @@ export async function withCredits<T>(
     }
   }
 
-  const plan = await getActiveUserPlan(userId, environment);
+  const plan = await getActiveUserPlan(userId, serverPaymentsEnvironment());
   if (plan && PLAN_WAIVED_REASONS[plan].includes(reason)) {
     return await fn();
   }

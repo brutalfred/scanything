@@ -68,7 +68,6 @@ Generate a marketplace listing draft for this item.`;
           },
           context.userId,
         ),
-      data.environment as "sandbox" | "live",
     );
 
     const parsed = safeParse<ListingDraft>(content, {
